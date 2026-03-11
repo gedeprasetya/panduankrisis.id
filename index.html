@@ -1,0 +1,2909 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Krisis — Kesiapsiagaan Warga Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ===========================
+       RESET & BASE
+    =========================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --primary: #1e3a8a;
+        --primary-dark: #0f2158;
+        --primary-light: #1d4ed8;
+        --accent: #f97316;
+        --accent-dark: #ea6c0a;
+        --surface: #f8fafc;
+        --white: #ffffff;
+        --slate-50: #f8fafc;
+        --slate-100: #f1f5f9;
+        --slate-200: #e2e8f0;
+        --slate-400: #94a3b8;
+        --slate-500: #64748b;
+        --slate-600: #475569;
+        --slate-700: #334155;
+        --slate-800: #1e293b;
+        --slate-900: #0f172a;
+        --font-body: "Inter", sans-serif;
+        --font-display: "Sora", sans-serif;
+        --shadow-sm:
+          0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-md:
+          0 4px 16px rgba(30, 58, 138, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 20px 40px rgba(30, 58, 138, 0.12);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --radius-2xl: 24px;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--surface);
+        color: var(--slate-800);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      /* ===========================
+       LAYOUT
+    =========================== */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ===========================
+       TYPOGRAPHY HELPERS
+    =========================== */
+      .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 4vw, 38px);
+        font-weight: 700;
+        color: var(--slate-900);
+        line-height: 1.2;
+        margin-top: 10px;
+        margin-bottom: 16px;
+      }
+      .section-sub {
+        font-size: 17px;
+        color: var(--slate-500);
+        line-height: 1.7;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #f97316, #fb923c 60%, #fbbf24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ===========================
+       PROGRESS BAR
+    =========================== */
+      #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), #fb923c);
+        z-index: 1001;
+        transition: width 0.1s linear;
+      }
+
+      /* ===========================
+       NAVBAR
+    =========================== */
+      #navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 0 24px;
+        transition:
+          background 0.3s,
+          box-shadow 0.3s;
+      }
+      #navbar.scrolled {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 1px 0 rgba(30, 58, 138, 0.09);
+      }
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-logo-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--primary);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .nav-logo-text {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+        color: white;
+        transition: color 0.3s;
+      }
+      #navbar.scrolled .nav-logo-text {
+        color: var(--slate-900);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .nav-link {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.82);
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: white;
+      }
+      #navbar.scrolled .nav-link {
+        color: var(--slate-600);
+      }
+      #navbar.scrolled .nav-link:hover {
+        background: var(--slate-100);
+        color: var(--slate-900);
+      }
+
+      .nav-cta {
+        background: var(--accent);
+        color: white !important;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 9px 20px;
+        border-radius: var(--radius-md);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dark) !important;
+        transform: translateY(-1px);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: white;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+        transition: background 0.3s;
+      }
+      #navbar.scrolled .hamburger {
+        color: var(--slate-800);
+      }
+
+      #mobile-menu {
+        display: none;
+        background: white;
+        border-radius: var(--radius-xl);
+        margin: 0 0 8px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+      }
+      #mobile-menu.open {
+        display: block;
+      }
+      .mobile-menu-inner {
+        padding: 8px;
+      }
+      .mobile-nav-link {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--slate-700);
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        transition: background 0.15s;
+      }
+      .mobile-nav-link:hover {
+        background: var(--slate-50);
+      }
+      .mobile-cta-wrap {
+        padding: 8px 8px 8px;
+      }
+      .mobile-cta {
+        display: block;
+        text-align: center;
+        background: var(--primary);
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px;
+        border-radius: var(--radius-md);
+      }
+
+      /* ===========================
+       HERO
+    =========================== */
+      #hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--primary) 45%,
+          var(--primary-light) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 64px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+      }
+      .hero-blob-1 {
+        width: 400px;
+        height: 400px;
+        background: rgba(96, 165, 250, 0.18);
+        top: -80px;
+        left: -80px;
+      }
+      .hero-blob-2 {
+        width: 320px;
+        height: 320px;
+        background: rgba(249, 115, 22, 0.14);
+        top: 30%;
+        right: -40px;
+      }
+      .hero-blob-3 {
+        width: 260px;
+        height: 260px;
+        background: rgba(165, 180, 252, 0.16);
+        bottom: -60px;
+        left: 35%;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 80px 0;
+        width: 100%;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 32px;
+      }
+      .hero-badge-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ade80;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(0.85);
+        }
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(30px, 6vw, 62px);
+        font-weight: 800;
+        color: white;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+      }
+      .hero-sub {
+        font-size: clamp(15px, 2.5vw, 19px);
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.75;
+        max-width: 560px;
+        margin: 0 auto 40px;
+        font-weight: 300;
+      }
+      .hero-cta-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 64px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent);
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: var(--radius-lg);
+        border: none;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition:
+          background 0.2s,
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+        text-decoration: none;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(249, 115, 22, 0.4);
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 14px 28px;
+        border-radius: var(--radius-lg);
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        text-decoration: none;
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 440px;
+        margin: 0 auto 56px;
+      }
+      .hero-stat {
+        text-align: center;
+      }
+      .hero-stat:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .hero-stat-num {
+        font-family: var(--font-display);
+        font-size: clamp(20px, 3vw, 28px);
+        font-weight: 800;
+        color: white;
+        margin-bottom: 4px;
+      }
+      .hero-stat-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.45);
+        font-weight: 500;
+      }
+
+      .hero-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .hero-card {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: 20px 12px;
+        text-align: center;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .hero-card:hover {
+        background: rgba(255, 255, 255, 0.13);
+        transform: translateY(-3px);
+      }
+      .hero-card-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .hero-card-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.4;
+      }
+
+      /* ===========================
+       SECTIONS
+    =========================== */
+      section {
+        padding: 96px 0;
+      }
+      .bg-white {
+        background: white;
+      }
+      .bg-surface {
+        background: var(--surface);
+      }
+
+      /* ===========================
+       FADE IN
+    =========================== */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===========================
+       PROBLEM SECTION
+    =========================== */
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .problem-card {
+        background: var(--surface);
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .problem-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .problem-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+      }
+      .icon-red {
+        background: #fff1f2;
+      }
+      .icon-yellow {
+        background: #fefce8;
+      }
+      .icon-blue {
+        background: #eff6ff;
+      }
+      .icon-orange {
+        background: #fff7ed;
+      }
+      .icon-purple {
+        background: #faf5ff;
+      }
+      .icon-green {
+        background: #f0fdf4;
+      }
+      .problem-card h3 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--slate-900);
+        margin-bottom: 8px;
+      }
+      .problem-card p {
+        font-size: 13.5px;
+        color: var(--slate-500);
+        line-height: 1.65;
+      }
+
+      .info-banner {
+        margin-top: 48px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .info-banner-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: rgba(30, 58, 138, 0.1);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .info-banner h4 {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 6px;
+      }
+      .info-banner p {
+        font-size: 13.5px;
+        color: var(--slate-600);
+        line-height: 1.65;
+      }
+
+      /* ===========================
+       PREP CARDS
+    =========================== */
+      .prep-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .prep-card {
+        background: white;
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-2xl);
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .prep-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .prep-card-header {
+        padding: 24px;
+      }
+      .prep-card-header-blue {
+        background: var(--primary);
+      }
+      .prep-card-header-dark {
+        background: var(--slate-800);
+      }
+      .prep-card-header-orange {
+        background: var(--accent);
+      }
+      .prep-card-title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+      .prep-card-title-icon {
+        font-size: 28px;
+      }
+      .prep-card-title {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+      }
+      .prep-card-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .prep-card-body {
+        padding: 24px;
+      }
+      .prep-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--slate-50);
+      }
+      .prep-item:last-child {
+        border-bottom: none;
+      }
+      .prep-item-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .bg-blue-icon {
+        background: #eff6ff;
+      }
+      .bg-slate-icon {
+        background: var(--slate-100);
+      }
+      .bg-orange-icon {
+        background: #fff7ed;
+      }
+      .prep-item-text {
+        font-size: 13.5px;
+        color: var(--slate-700);
+        line-height: 1.55;
+      }
+      .prep-item-text strong {
+        font-weight: 600;
+        color: var(--slate-900);
+      }
+
+      /* ===========================
+       COMMS SECTION
+    =========================== */
+      .comms-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .comms-step {
+        display: flex;
+        gap: 16px;
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .comms-step:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 44px;
+        bottom: -20px;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          rgba(30, 58, 138, 0.15),
+          transparent
+        );
+      }
+      .step-num {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: var(--primary);
+        border-radius: var(--radius-md);
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+      }
+      .comms-step h4 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--slate-900);
+        margin-bottom: 6px;
+      }
+      .comms-step p {
+        font-size: 13.5px;
+        color: var(--slate-500);
+        line-height: 1.65;
+      }
+
+      .comms-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .comms-card {
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        transition: transform 0.2s;
+      }
+      .comms-card:hover {
+        transform: translateY(-2px);
+      }
+      .comms-card-blue {
+        background: var(--primary);
+      }
+      .comms-card-surface {
+        background: var(--surface);
+        border: 1px solid var(--slate-100);
+      }
+      .comms-card-orange {
+        background: var(--accent);
+      }
+      .comms-card .card-icon {
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+      .comms-card h4 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .comms-card-blue h4,
+      .comms-card-orange h4 {
+        color: white;
+      }
+      .comms-card-surface h4 {
+        color: var(--slate-900);
+      }
+      .comms-card p {
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .comms-card-blue p,
+      .comms-card-orange p {
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .comms-card-surface p {
+        color: var(--slate-500);
+      }
+
+      /* ===========================
+       FAMILY SECTION
+    =========================== */
+      .family-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .family-card {
+        background: white;
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .family-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .family-card-title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .family-card-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+      .bg-primary-light {
+        background: rgba(30, 58, 138, 0.08);
+      }
+      .bg-green-light {
+        background: #f0fdf4;
+      }
+      .bg-blue-light {
+        background: #eff6ff;
+      }
+      .bg-purple-light {
+        background: #faf5ff;
+      }
+      .family-card h3 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--slate-900);
+      }
+      .family-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .family-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13.5px;
+        color: var(--slate-600);
+        line-height: 1.55;
+      }
+      .arrow {
+        color: var(--accent);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ===========================
+       FINANCIAL SECTION
+    =========================== */
+      .fin-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .fin-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-lg);
+        margin-bottom: 12px;
+      }
+      .fin-item-icon {
+        font-size: 26px;
+      }
+      .fin-item h4 {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--slate-900);
+        margin-bottom: 4px;
+      }
+      .fin-item p {
+        font-size: 13.5px;
+        color: var(--slate-500);
+        line-height: 1.6;
+      }
+      .fin-highlight {
+        background: var(--primary);
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        color: white;
+        margin-bottom: 16px;
+      }
+      .fin-big-num {
+        font-family: var(--font-display);
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        line-height: 1;
+      }
+      .fin-big-num span {
+        color: var(--accent);
+      }
+      .fin-highlight h4 {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .fin-highlight p {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.65;
+      }
+      .fin-mini-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .fin-mini-card {
+        background: var(--surface);
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+      }
+      .fin-mini-card .icon {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .fin-mini-card h5 {
+        font-weight: 600;
+        font-size: 13px;
+        color: var(--slate-900);
+        margin-bottom: 4px;
+      }
+      .fin-mini-card p {
+        font-size: 12px;
+        color: var(--slate-500);
+        line-height: 1.55;
+      }
+      .warning-box {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-radius: var(--radius-lg);
+        padding: 20px;
+      }
+      .warning-box-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #92400e;
+        margin-bottom: 8px;
+      }
+      .warning-box p {
+        font-size: 12.5px;
+        color: #b45309;
+        line-height: 1.6;
+      }
+
+      /* ===========================
+       CHECKLIST
+    =========================== */
+      .checklist-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .progress-card {
+        background: white;
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-xl);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 20px;
+      }
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .progress-label {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--slate-700);
+      }
+      .progress-count {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--primary);
+      }
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        background: var(--slate-100);
+        border-radius: 100px;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 100px;
+        background: linear-gradient(90deg, var(--primary), #3b82f6);
+        width: 0%;
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .progress-status {
+        font-size: 12.5px;
+        color: var(--slate-400);
+      }
+
+      .checklist-group {
+        background: white;
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .checklist-group-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--slate-100);
+      }
+      .checklist-group-header .group-icon {
+        font-size: 20px;
+      }
+      .checklist-group-header h3 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--slate-900);
+      }
+
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--slate-50);
+        cursor: pointer;
+        transition: background 0.15s;
+        user-select: none;
+      }
+      .check-item:last-child {
+        border-bottom: none;
+      }
+      .check-item:hover {
+        background: #f8fafc;
+      }
+      .check-item input[type="checkbox"] {
+        display: none;
+      }
+      .check-box-ui {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        border: 2px solid var(--slate-200);
+        border-radius: 7px;
+        position: relative;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .check-box-ui::after {
+        content: "";
+        width: 5px;
+        height: 9px;
+        border: 2px solid white;
+        border-top: none;
+        border-left: none;
+        transform: rotate(45deg) translateY(-1px);
+        opacity: 0;
+        transition: opacity 0.15s;
+        display: block;
+      }
+      .check-item.checked .check-box-ui {
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+      .check-item.checked .check-box-ui::after {
+        opacity: 1;
+      }
+      .check-item-label {
+        font-size: 13.5px;
+        color: var(--slate-700);
+        line-height: 1.5;
+        transition: opacity 0.2s;
+      }
+      .check-item.checked .check-item-label {
+        text-decoration: line-through;
+        opacity: 0.45;
+      }
+
+      /* ===========================
+       FAQ
+    =========================== */
+      .faq-list {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: var(--surface);
+        border: 1px solid var(--slate-100);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+      .faq-trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 24px;
+        text-align: left;
+        cursor: pointer;
+        gap: 16px;
+        background: none;
+        border: none;
+        font-family: var(--font-body);
+      }
+      .faq-trigger-text {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--slate-900);
+      }
+      .faq-icon-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        background: var(--slate-100);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 300;
+        color: var(--slate-500);
+        transition:
+          transform 0.3s,
+          background 0.2s,
+          color 0.2s;
+        line-height: 1;
+      }
+      .faq-item.open .faq-icon-btn {
+        transform: rotate(45deg);
+        background: var(--primary);
+        color: white;
+      }
+      .faq-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .faq-item.open .faq-body {
+        max-height: 400px;
+      }
+      .faq-body-inner {
+        padding: 18px 24px 24px;
+        border-top: 1px solid var(--slate-100);
+      }
+      .faq-body-inner p {
+        font-size: 14px;
+        color: var(--slate-600);
+        line-height: 1.75;
+      }
+      .faq-body-inner strong {
+        font-weight: 600;
+        color: var(--slate-800);
+      }
+      .faq-body-inner em {
+        font-style: italic;
+      }
+
+      /* ===========================
+       FINAL CTA
+    =========================== */
+      #cta-final {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary) 45%,
+          var(--primary-light)
+        );
+        padding: 96px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+      .cta-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 16px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 28px;
+      }
+      .cta-title {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 5vw, 56px);
+        font-weight: 800;
+        color: white;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+      }
+      .cta-sub {
+        font-size: 17px;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 520px;
+        margin: 0 auto 40px;
+        line-height: 1.7;
+      }
+      .cta-btn-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+      .cta-trust {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .cta-trust-item {
+        text-align: center;
+        padding: 0 16px;
+      }
+      .cta-trust-item:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .cta-trust-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 4px;
+      }
+      .cta-trust-val {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* ===========================
+       FOOTER
+    =========================== */
+      footer {
+        background: var(--slate-900);
+        color: white;
+        padding: 64px 0 40px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding-bottom: 48px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 40px;
+      }
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .footer-logo-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--primary);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .footer-logo-text {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+        color: white;
+      }
+      .footer-desc {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.38);
+        line-height: 1.7;
+      }
+      .footer-col h4 {
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-col ul li a,
+      .footer-col ul li span {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .footer-disclaimer {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 32px;
+      }
+      .footer-disclaimer-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 8px;
+      }
+      .footer-disclaimer p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.3);
+        line-height: 1.75;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-bottom span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.25);
+      }
+
+      /* ===========================
+       RESPONSIVE
+    =========================== */
+      @media (max-width: 900px) {
+        .problem-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .prep-grid {
+          grid-template-columns: 1fr;
+        }
+        .comms-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .family-grid {
+          grid-template-columns: 1fr;
+        }
+        .fin-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-cards-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .problem-grid {
+          grid-template-columns: 1fr;
+        }
+        .comms-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .fin-mini-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-cta-group {
+          flex-direction: column;
+          width: 100%;
+        }
+        .hero-cta-group .btn-primary,
+        .hero-cta-group .btn-ghost {
+          width: 100%;
+          justify-content: center;
+        }
+        .cta-btn-group {
+          flex-direction: column;
+          width: 100%;
+        }
+        .cta-btn-group .btn-primary,
+        .cta-btn-group button {
+          width: 100%;
+          justify-content: center;
+        }
+        .cta-trust {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .cta-trust-item {
+          border-right: none !important;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          padding-bottom: 12px;
+        }
+        .cta-trust-item:last-child {
+          border-bottom: none;
+        }
+        section {
+          padding: 64px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress-bar"></div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M8 1.5L13.5 4.5V11.5L8 14.5L2.5 11.5V4.5L8 1.5Z"
+                stroke="white"
+                stroke-width="1.5"
+                fill="none"
+              />
+              <circle cx="8" cy="8" r="2.2" fill="#F97316" />
+            </svg>
+          </div>
+          <span class="nav-logo-text">PanduanKrisis.id</span>
+        </a>
+        <div class="nav-links">
+          <a href="#persiapan" class="nav-link">Persiapan</a>
+          <a href="#komunikasi" class="nav-link">Komunikasi</a>
+          <a href="#keuangan" class="nav-link">Keuangan</a>
+          <a href="#checklist" class="nav-link">Checklist</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <a href="#checklist" class="nav-cta nav-link">Lihat Checklist →</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div id="mobile-menu">
+        <div class="mobile-menu-inner">
+          <a href="#masalah" class="mobile-nav-link">Mengapa Penting</a>
+          <a href="#persiapan" class="mobile-nav-link">Persiapan Dasar</a>
+          <a href="#komunikasi" class="mobile-nav-link">Komunikasi Darurat</a>
+          <a href="#keluarga" class="mobile-nav-link">Rencana Keluarga</a>
+          <a href="#keuangan" class="mobile-nav-link">Keuangan</a>
+          <a href="#checklist" class="mobile-nav-link">Survival Checklist</a>
+          <a href="#faq" class="mobile-nav-link">FAQ</a>
+          <div class="mobile-cta-wrap">
+            <a href="#checklist" class="mobile-cta">Lihat Checklist →</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="hero-blob hero-blob-3"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Panduan Edukasi Kesiapsiagaan Warga
+          </div>
+          <h1 class="hero-title">
+            Jika Perang Dunia 3 Terjadi<br />
+            <span class="gradient-text"
+              >Apa yang Harus Dilakukan<br />Warga Indonesia?</span
+            >
+          </h1>
+          <p class="hero-sub">
+            Panduan praktis untuk bersiap menghadapi krisis global tanpa panik.
+            Informasi yang rasional, terstruktur, dan dapat ditindaklanjuti.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#persiapan" class="btn-primary">
+              Pelajari Persiapan
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3 8H13M9 4L13 8L9 12"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#checklist" class="btn-ghost">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M2 4.5h12M2 8.5h7M2 12.5h5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="13"
+                  cy="11.5"
+                  r="3"
+                  stroke="#4ade80"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M12 11.5l.7.7 1.3-1.4"
+                  stroke="#4ade80"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Lihat Survival Checklist
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num">72 Jam</div>
+              <div class="hero-stat-label">Waktu Kritis Awal</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">6 Area</div>
+              <div class="hero-stat-label">Panduan Persiapan</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">30+</div>
+              <div class="hero-stat-label">Item Checklist</div>
+            </div>
+          </div>
+          <div class="hero-cards-grid">
+            <div class="hero-card">
+              <div class="hero-card-icon">🏠</div>
+              <div class="hero-card-label">Perlindungan Rumah</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">🍱</div>
+              <div class="hero-card-label">Stok Pangan</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">📡</div>
+              <div class="hero-card-label">Komunikasi Darurat</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-icon">💰</div>
+              <div class="hero-card-label">Ketahanan Finansial</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="bg-white" id="masalah">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Mengapa Persiapan Penting</span>
+          <h2 class="section-title">
+            Konflik global berdampak nyata<br />pada kehidupan sehari-hari
+          </h2>
+          <p class="section-sub">
+            Bahkan tanpa keterlibatan langsung, Indonesia bisa merasakan dampak
+            signifikan dari ketidakstabilan global. Bukan alasan untuk panik —
+            tapi alasan untuk bersiap.
+          </p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-card fade-in">
+            <div class="problem-icon-wrap icon-red">🔗</div>
+            <h3>Gangguan Rantai Pasokan</h3>
+            <p>
+              Konflik global dapat mengganggu impor bahan pangan, obat-obatan,
+              dan kebutuhan pokok yang bergantung pada jalur perdagangan
+              internasional.
+            </p>
+          </div>
+          <div class="problem-card fade-in" style="transition-delay: 0.05s">
+            <div class="problem-icon-wrap icon-yellow">📉</div>
+            <h3>Instabilitas Ekonomi</h3>
+            <p>
+              Nilai tukar rupiah bisa melemah drastis, harga BBM dan barang bisa
+              melonjak, serta pasar saham dapat berfluktuasi tajam dalam waktu
+              singkat.
+            </p>
+          </div>
+          <div class="problem-card fade-in" style="transition-delay: 0.1s">
+            <div class="problem-icon-wrap icon-blue">⚡</div>
+            <h3>Gangguan Listrik & Internet</h3>
+            <p>
+              Infrastruktur digital dan jaringan listrik rentan terhadap
+              serangan siber atau gangguan fisik yang bisa memutus akses
+              komunikasi dan layanan vital.
+            </p>
+          </div>
+          <div class="problem-card fade-in" style="transition-delay: 0.15s">
+            <div class="problem-icon-wrap icon-orange">🛒</div>
+            <h3>Panic Buying & Kelangkaan</h3>
+            <p>
+              Berita krisis memicu pembelian panik yang menciptakan kelangkaan
+              artifisial. Mereka yang sudah siap tidak perlu ikut berkontribusi
+              pada masalah ini.
+            </p>
+          </div>
+          <div class="problem-card fade-in" style="transition-delay: 0.2s">
+            <div class="problem-icon-wrap icon-purple">📱</div>
+            <h3>Misinformasi Masif</h3>
+            <p>
+              Situasi krisis adalah lahan subur hoaks. Memiliki sumber informasi
+              terpercaya dan kemampuan berpikir kritis menjadi kunci survival di
+              era digital.
+            </p>
+          </div>
+          <div class="problem-card fade-in" style="transition-delay: 0.25s">
+            <div class="problem-icon-wrap icon-green">🌏</div>
+            <h3>Posisi Geopolitik Indonesia</h3>
+            <p>
+              Indonesia menganut kebijakan bebas-aktif. Meski bukan target
+              langsung, lokasi strategis di jalur perdagangan global membuat
+              kita tidak sepenuhnya terisolasi.
+            </p>
+          </div>
+        </div>
+        <div class="info-banner fade-in">
+          <div class="info-banner-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle
+                cx="10"
+                cy="10"
+                r="8"
+                stroke="#1E3A8A"
+                stroke-width="1.5"
+              />
+              <path
+                d="M10 7v4M10 13.5v.3"
+                stroke="#1E3A8A"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <h4>Catatan Penting</h4>
+            <p>
+              Tujuan panduan ini adalah kesiapsiagaan — bukan untuk
+              menakut-nakuti. Persiapan yang matang justru membuat Anda lebih
+              tenang dan rasional saat menghadapi ketidakpastian. Ini seperti
+              memiliki BPJS: bukan karena Anda berharap hal buruk terjadi, tapi
+              karena Anda bijak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSIAPAN DASAR -->
+    <section class="bg-surface" id="persiapan">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Persiapan Dasar</span>
+          <h2 class="section-title">Tiga pilar kesiapsiagaan utama</h2>
+          <p class="section-sub">
+            Mulai dari yang paling fundamental. Persiapkan ini sebelum
+            memikirkan hal lain.
+          </p>
+        </div>
+        <div class="prep-grid">
+          <div class="prep-card fade-in">
+            <div class="prep-card-header prep-card-header-blue">
+              <div class="prep-card-title-row">
+                <span class="prep-card-title-icon">🎒</span
+                ><span class="prep-card-title">Perlengkapan Darurat</span>
+              </div>
+              <div class="prep-card-sub">
+                Kebutuhan fisik minimum untuk 72 jam
+              </div>
+            </div>
+            <div class="prep-card-body">
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">🍚</div>
+                <div class="prep-item-text">
+                  <strong>Makanan tahan lama</strong> — beras, mie, kaleng (min.
+                  7 hari)
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">💧</div>
+                <div class="prep-item-text">
+                  <strong>Air minum</strong> — minimal 4L/orang/hari + filter
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">🔋</div>
+                <div class="prep-item-text">
+                  <strong>Power bank & baterai</strong> — kapasitas besar,
+                  selalu isi penuh
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">📻</div>
+                <div class="prep-item-text">
+                  <strong>Radio darurat</strong> — AM/FM/SW dengan baterai
+                  cadangan
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">🩺</div>
+                <div class="prep-item-text">
+                  <strong>Kotak P3K</strong> — plester, antiseptik, perban, obat
+                  umum
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-blue-icon">🕯️</div>
+                <div class="prep-item-text">
+                  <strong>Senter & lilin</strong> — untuk pemadaman listrik
+                  mendadak
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-card fade-in" style="transition-delay: 0.1s">
+            <div class="prep-card-header prep-card-header-dark">
+              <div class="prep-card-title-row">
+                <span class="prep-card-title-icon">📋</span
+                ><span class="prep-card-title">Dokumen Penting</span>
+              </div>
+              <div class="prep-card-sub">
+                Siapkan fisik dan digital, simpan aman
+              </div>
+            </div>
+            <div class="prep-card-body">
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">🪪</div>
+                <div class="prep-item-text">
+                  <strong>KTP & KK</strong> — fotokopi dan scan digital
+                  terenkripsi
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">✈️</div>
+                <div class="prep-item-text">
+                  <strong>Paspor</strong> — pastikan masa berlaku masih panjang
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">📜</div>
+                <div class="prep-item-text">
+                  <strong>Akte lahir & ijazah</strong> — simpan di tempat kering
+                  dan aman
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">🏦</div>
+                <div class="prep-item-text">
+                  <strong>Dokumen finansial</strong> — buku tabungan, polis
+                  asuransi, BPJS
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">☁️</div>
+                <div class="prep-item-text">
+                  <strong>Backup digital terenkripsi</strong> — Google Drive +
+                  USB flash
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-slate-icon">💊</div>
+                <div class="prep-item-text">
+                  <strong>Catatan medis penting</strong> — obat rutin, riwayat
+                  alergi
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="prep-card fade-in" style="transition-delay: 0.2s">
+            <div class="prep-card-header prep-card-header-orange">
+              <div class="prep-card-title-row">
+                <span class="prep-card-title-icon">💻</span
+                ><span class="prep-card-title">Kesiapan Digital</span>
+              </div>
+              <div class="prep-card-sub">
+                Bersiap untuk dunia tanpa internet
+              </div>
+            </div>
+            <div class="prep-card-body">
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">💾</div>
+                <div class="prep-item-text">
+                  <strong>Backup data offline</strong> — HDD eksternal, USB
+                  flash drive
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">📡</div>
+                <div class="prep-item-text">
+                  <strong>Komunikasi alternatif</strong> — walkie-talkie, SMS
+                  cadangan
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">🗺️</div>
+                <div class="prep-item-text">
+                  <strong>Peta offline</strong> — unduh Maps.me atau Google Maps
+                  offline
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">🔐</div>
+                <div class="prep-item-text">
+                  <strong>Password manager offline</strong> — KeePass atau catat
+                  manual
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">📞</div>
+                <div class="prep-item-text">
+                  <strong>Kontak dicetak</strong> — jangan hanya tersimpan di HP
+                </div>
+              </div>
+              <div class="prep-item">
+                <div class="prep-item-icon bg-orange-icon">📖</div>
+                <div class="prep-item-text">
+                  <strong>Panduan P3K offline</strong> — buku fisik atau PDF
+                  tersimpan
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOMUNIKASI -->
+    <section class="bg-white" id="komunikasi">
+      <div class="container">
+        <div class="comms-grid">
+          <div class="fade-in">
+            <span class="section-label">Skenario Kritis</span>
+            <h2 class="section-title" style="text-align: left; max-width: 100%">
+              Jika Internet atau Listrik Terputus
+            </h2>
+            <p
+              style="
+                font-size: 16px;
+                color: var(--slate-500);
+                line-height: 1.75;
+                margin-bottom: 36px;
+              "
+            >
+              Skenario ini bukan hal mustahil. Pemadaman listrik berskala besar
+              pernah terjadi di berbagai negara. Berikut langkah konkret yang
+              bisa Anda lakukan.
+            </p>
+            <div class="comms-step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Aktifkan Radio Darurat</h4>
+                <p>
+                  Radio FM/AM/Shortwave tetap berfungsi tanpa internet. Cari
+                  frekuensi RRI untuk berita resmi. Simpan baterai cadangan di
+                  dekat radio.
+                </p>
+              </div>
+            </div>
+            <div class="comms-step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Hubungi Komunitas Lokal</h4>
+                <p>
+                  Ketua RT/RW adalah jalur komunikasi pertama. Bergabunglah
+                  dengan komunitas. Koordinasi lokal jauh lebih efektif dari
+                  mengandalkan pusat.
+                </p>
+              </div>
+            </div>
+            <div class="comms-step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Pergi ke Titik Kumpul Keluarga</h4>
+                <p>
+                  Tentukan titik kumpul keluarga sebelum krisis terjadi.
+                  Sepakati lokasi yang mudah dijangkau dari rumah, sekolah, dan
+                  tempat kerja.
+                </p>
+              </div>
+            </div>
+            <div class="comms-step">
+              <div class="step-num">4</div>
+              <div>
+                <h4>Gunakan Navigasi Offline</h4>
+                <p>
+                  Unduh peta offline sekarang. Pelajari rute alternatif ke rumah
+                  sakit dan lokasi aman. Simpan juga peta cetak sebagai
+                  cadangan.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="comms-cards fade-in" style="transition-delay: 0.1s">
+            <div class="comms-card comms-card-blue">
+              <div class="card-icon">📻</div>
+              <h4>Radio Darurat</h4>
+              <p>
+                RRI Pro 1 tersedia hampir di semua kota. Frekuensi: 98.0 MHz
+                (Jakarta). Selalu siap baterai cadangan.
+              </p>
+            </div>
+            <div class="comms-card comms-card-surface">
+              <div class="card-icon">🏘️</div>
+              <h4>Jaringan RT/RW</h4>
+              <p>
+                Sistem RT/RW Indonesia adalah aset kesiapsiagaan yang sering
+                diremehkan. Kenal tetangga Anda!
+              </p>
+            </div>
+            <div class="comms-card comms-card-surface">
+              <div class="card-icon">🗺️</div>
+              <h4>Maps Offline</h4>
+              <p>
+                Maps.me & OSMAnd tersedia gratis. Unduh area Anda sekarang juga
+                sebelum dibutuhkan.
+              </p>
+            </div>
+            <div class="comms-card comms-card-orange">
+              <div class="card-icon">💬</div>
+              <h4>SMS Tetap Aktif</h4>
+              <p>
+                SMS beroperasi saat jaringan data sibuk. Lebih andal dari
+                panggilan suara di saat krisis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY PLAN -->
+    <section class="bg-surface" id="keluarga">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Rencana Keluarga</span>
+          <h2 class="section-title">Buat Rencana Keselamatan Keluarga</h2>
+          <p class="section-sub">
+            Diskusikan rencana ini bersama keluarga. Jangan tunggu sampai krisis
+            datang untuk mulai berbicara.
+          </p>
+        </div>
+        <div class="family-grid">
+          <div class="family-card fade-in">
+            <div class="family-card-title-row">
+              <div class="family-card-icon bg-primary-light">📞</div>
+              <h3>Rencana Komunikasi</h3>
+            </div>
+            <ul class="family-list">
+              <li>
+                <span class="arrow">→</span> Tentukan satu kontak "pusat" di
+                luar kota yang bisa dihubungi semua anggota keluarga
+              </li>
+              <li>
+                <span class="arrow">→</span> Hafal atau cetak nomor telepon
+                penting tanpa bergantung pada HP
+              </li>
+              <li>
+                <span class="arrow">→</span> Sepakati kode atau sinyal darurat
+                sederhana antar anggota keluarga
+              </li>
+              <li>
+                <span class="arrow">→</span> Prioritaskan SMS saat jaringan
+                sibuk — lebih andal dari panggilan suara
+              </li>
+            </ul>
+          </div>
+          <div class="family-card fade-in" style="transition-delay: 0.05s">
+            <div class="family-card-title-row">
+              <div class="family-card-icon bg-green-light">📍</div>
+              <h3>Titik Kumpul Darurat</h3>
+            </div>
+            <ul class="family-list">
+              <li>
+                <span class="arrow">→</span> Tentukan 2 titik kumpul: dekat
+                rumah dan satu lagi lebih jauh jika area tidak aman
+              </li>
+              <li>
+                <span class="arrow">→</span> Pastikan semua anggota keluarga
+                tahu lokasinya secara detail
+              </li>
+              <li>
+                <span class="arrow">→</span> Latih rute secara fisik, bukan
+                hanya di atas kertas atau peta
+              </li>
+              <li>
+                <span class="arrow">→</span> Identifikasi shelter komunitas
+                (masjid, balai RW, sekolah) di sekitar
+              </li>
+            </ul>
+          </div>
+          <div class="family-card fade-in" style="transition-delay: 0.1s">
+            <div class="family-card-title-row">
+              <div class="family-card-icon bg-blue-light">👶</div>
+              <h3>Persiapan untuk Anak-anak</h3>
+            </div>
+            <ul class="family-list">
+              <li>
+                <span class="arrow">→</span> Ajarkan anak nama lengkap, alamat,
+                dan nomor HP orang tua sejak dini
+              </li>
+              <li>
+                <span class="arrow">→</span> Siapkan tas darurat khusus anak:
+                camilan, mainan kecil, obat-obatan
+              </li>
+              <li>
+                <span class="arrow">→</span> Sampaikan informasi dengan tenang —
+                anak merasakan kecemasan orang tua
+              </li>
+              <li>
+                <span class="arrow">→</span> Koordinasikan dengan sekolah
+                tentang prosedur darurat mereka
+              </li>
+            </ul>
+          </div>
+          <div class="family-card fade-in" style="transition-delay: 0.15s">
+            <div class="family-card-title-row">
+              <div class="family-card-icon bg-purple-light">👴</div>
+              <h3>Persiapan untuk Lansia</h3>
+            </div>
+            <ul class="family-list">
+              <li>
+                <span class="arrow">→</span> Pastikan stok obat-obatan rutin
+                minimal tersedia untuk 1 bulan ke depan
+              </li>
+              <li>
+                <span class="arrow">→</span> Siapkan alat bantu (kacamata
+                cadangan, tongkat) dalam tas darurat
+              </li>
+              <li>
+                <span class="arrow">→</span> Identifikasi tetangga yang bisa
+                membantu saat evakuasi diperlukan
+              </li>
+              <li>
+                <span class="arrow">→</span> Catat kondisi medis dan alergi di
+                kartu yang selalu dibawa
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCIAL -->
+    <section class="bg-white" id="keuangan">
+      <div class="container">
+        <div class="fin-grid">
+          <div class="fade-in">
+            <span class="section-label">Ketahanan Finansial</span>
+            <h2 class="section-title" style="text-align: left; max-width: 100%">
+              Persiapan finansial di masa ketidakpastian
+            </h2>
+            <p
+              style="
+                font-size: 16px;
+                color: var(--slate-500);
+                line-height: 1.75;
+                margin-bottom: 32px;
+              "
+            >
+              Ketika pasar bergejolak dan inflasi meningkat, strategi keuangan
+              yang solid adalah benteng perlindungan terkuat. Tidak perlu panik
+              — cukup bersiap dengan cerdas.
+            </p>
+            <div class="fin-item">
+              <span class="fin-item-icon">🏦</span>
+              <div>
+                <h4>Dana Darurat 3–6 Bulan</h4>
+                <p>
+                  Simpan dalam rekening terpisah yang mudah diakses. Ini adalah
+                  pertahanan pertama dari segala bentuk krisis.
+                </p>
+              </div>
+            </div>
+            <div class="fin-item">
+              <span class="fin-item-icon">💵</span>
+              <div>
+                <h4>Uang Tunai Secukupnya</h4>
+                <p>
+                  Saat ATM offline atau mesin EDC tidak berfungsi, uang tunai
+                  adalah raja. Simpan nominal kecil untuk transaksi sehari-hari.
+                </p>
+              </div>
+            </div>
+            <div class="fin-item">
+              <span class="fin-item-icon">📊</span>
+              <div>
+                <h4>Diversifikasi Aset</h4>
+                <p>
+                  Jangan menaruh semua telur dalam satu keranjang. Pertimbangkan
+                  emas fisik, reksa dana, dan tabungan mata uang berbeda.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="fade-in" style="transition-delay: 0.1s">
+            <div class="fin-highlight">
+              <div class="fin-big-num">3–6 <span>Bulan</span></div>
+              <h4>Dana darurat yang direkomendasikan</h4>
+              <p>
+                Para ahli keuangan secara universal menyarankan dana darurat
+                setara 3–6 bulan pengeluaran. Dalam krisis berkepanjangan, ini
+                bisa diperpanjang hingga 12 bulan.
+              </p>
+            </div>
+            <div class="fin-mini-grid">
+              <div class="fin-mini-card">
+                <div class="icon">🥇</div>
+                <h5>Emas Fisik</h5>
+                <p>
+                  Nilainya bertahan saat inflasi tinggi. Emas Antam bisa dibeli
+                  mulai 0.5 gram.
+                </p>
+              </div>
+              <div class="fin-mini-card">
+                <div class="icon">📉</div>
+                <h5>Kurangi Hutang</h5>
+                <p>
+                  Hutang berbunga tinggi adalah risiko terbesar saat pendapatan
+                  terganggu.
+                </p>
+              </div>
+              <div class="fin-mini-card">
+                <div class="icon">🛒</div>
+                <h5>Stok Kebutuhan</h5>
+                <p>
+                  Membeli stok sekarang = melindungi diri dari inflasi ke depan.
+                </p>
+              </div>
+              <div class="fin-mini-card">
+                <div class="icon">📋</div>
+                <h5>Prioritas Belanja</h5>
+                <p>Makanan, air, kesehatan, dan keamanan — dalam urutan ini.</p>
+              </div>
+            </div>
+            <div class="warning-box">
+              <div class="warning-box-title">
+                ⚠️ Hindari Keputusan Finansial Panik
+              </div>
+              <p>
+                Menjual semua aset atau menarik semua tabungan secara tiba-tiba
+                justru bisa merugikan. Buat keputusan finansial saat kepala
+                dingin, bukan saat panik memuncak.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="bg-surface" id="checklist">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Survival Checklist</span>
+          <h2 class="section-title">Sudah seberapa siap Anda?</h2>
+          <p class="section-sub">
+            Centang item yang sudah Anda miliki atau siapkan.
+          </p>
+        </div>
+        <div class="checklist-wrap">
+          <div class="progress-card fade-in">
+            <div class="progress-header">
+              <span class="progress-label">Progress Persiapan</span>
+              <span class="progress-count" id="check-count">0 / 20 item</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-status" id="progress-status">
+              Mulai centang item di bawah untuk melihat progress Anda
+            </div>
+          </div>
+
+          <div class="checklist-group fade-in" style="transition-delay: 0.05s">
+            <div class="checklist-group-header">
+              <span class="group-icon">🍱</span>
+              <h3>Pangan & Air</h3>
+            </div>
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Air minum min. 4L/orang/hari untuk 7 hari</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Makanan kaleng / tahan lama untuk 7 hari</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Filter air atau tablet pemurni air</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Kompor portable + tabung gas cadangan</span
+              ></label
+            >
+          </div>
+
+          <div class="checklist-group fade-in" style="transition-delay: 0.1s">
+            <div class="checklist-group-header">
+              <span class="group-icon">⚡</span>
+              <h3>Energi & Komunikasi</h3>
+            </div>
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Power bank kapasitas besar (20.000 mAh+)</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Radio darurat + baterai cadangan</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Senter + baterai cadangan / senter engkol</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Lilin darurat + korek api / lighter cadangan</span
+              ></label
+            >
+          </div>
+
+          <div class="checklist-group fade-in" style="transition-delay: 0.15s">
+            <div class="checklist-group-header">
+              <span class="group-icon">🩺</span>
+              <h3>Kesehatan & Keselamatan</h3>
+            </div>
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Kotak P3K lengkap (plester, antiseptik, perban)</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Obat-obatan rutin / resep untuk 30 hari</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Masker N95 / masker medis cadangan</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Hand sanitizer & sabun antiseptik</span
+              ></label
+            >
+          </div>
+
+          <div class="checklist-group fade-in" style="transition-delay: 0.2s">
+            <div class="checklist-group-header">
+              <span class="group-icon">📋</span>
+              <h3>Dokumen & Keuangan</h3>
+            </div>
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >KTP, KK, Paspor, Akte kelahiran (fisik + scan)</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Uang tunai cukup (minimal 2 minggu kebutuhan)</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Dana darurat 3+ bulan pengeluaran tersimpan</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Backup digital dokumen di cloud + USB terenkripsi</span
+              ></label
+            >
+          </div>
+
+          <div class="checklist-group fade-in" style="transition-delay: 0.25s">
+            <div class="checklist-group-header">
+              <span class="group-icon">👨‍👩‍👧‍👦</span>
+              <h3>Rencana Keluarga</h3>
+            </div>
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Titik kumpul darurat disepakati semua anggota</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Nomor telepon penting dihafal / dicetak</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Peta offline terunduh di HP seluruh anggota</span
+              ></label
+            >
+            <label class="check-item"
+              ><input type="checkbox" class="check-box" />
+              <div class="check-box-ui"></div>
+              <span class="check-item-label"
+                >Kontak RT/RW dan tetangga terdekat tersimpan</span
+              ></label
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-white" id="faq">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Pertanyaan Umum</span>
+          <h2 class="section-title">
+            Jawaban untuk pertanyaan<br />yang paling sering ditanyakan
+          </h2>
+        </div>
+        <div class="faq-list fade-in">
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Apakah Indonesia akan ikut terlibat dalam Perang Dunia 3?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  Indonesia menganut kebijakan luar negeri
+                  <strong>bebas-aktif</strong> yang sudah berlangsung puluhan
+                  tahun. Secara historis dan strategis, Indonesia berupaya
+                  menghindari keterlibatan langsung dalam konflik militer
+                  global. Namun, dampak tidak langsung seperti gangguan ekonomi,
+                  rantai pasokan, dan harga komoditas bisa dirasakan meskipun
+                  Indonesia tidak berperang. Inilah yang perlu kita antisipasi
+                  dengan bijak.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Apakah perlu melakukan panic buying?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  <strong>Tidak.</strong> Panic buying justru kontraproduktif —
+                  ia menciptakan kelangkaan buatan dan menaikkan harga bagi
+                  semua orang. Yang dianjurkan adalah
+                  <em>persiapan bertahap yang tenang</em>: tambahkan sedikit
+                  stok setiap kali belanja rutin selama beberapa minggu hingga
+                  Anda memiliki persediaan 2–4 minggu. Ini tidak mengganggu
+                  orang lain dan jauh lebih berkelanjutan.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Apakah internet dan listrik bisa benar-benar mati di
+                Indonesia?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  Pemadaman listrik skala besar pernah terjadi di Indonesia,
+                  termasuk pemadaman besar di Jawa-Bali tahun 2019 yang
+                  berlangsung berjam-jam. Dalam skenario konflik global,
+                  serangan siber terhadap infrastruktur kritis adalah ancaman
+                  nyata yang sudah terdokumentasi di berbagai negara. Memiliki
+                  alternatif komunikasi dan simpanan energi adalah langkah
+                  bijak, bukan paranoia.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Apakah aman tinggal di kota besar saat krisis?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  Untuk sebagian besar skenario krisis, tetap di kota adalah
+                  pilihan yang masuk akal karena akses ke layanan kesehatan,
+                  keamanan, dan sumber daya lebih baik. Evakuasi massal justru
+                  sering berbahaya. Yang penting adalah memiliki rencana: tahu
+                  kapan harus tetap di tempat <em>(shelter-in-place)</em>, kapan
+                  harus bergerak, dan ke mana perginya. Jika Anda memiliki opsi
+                  tempat tinggal di daerah, mengetahui rutenya adalah nilai
+                  tambah.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Bagaimana jika supply makanan dan bahan bakar terganggu?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  Indonesia adalah negara agraris yang cukup mandiri untuk bahan
+                  pangan pokok. Gangguan biasanya bersifat sementara dan
+                  regional. Strategi terbaik: <strong>(1)</strong> miliki stok
+                  pribadi 2–4 minggu, <strong>(2)</strong> bangun relasi dengan
+                  pasar tradisional lokal yang lebih tahan terhadap gangguan
+                  global, <strong>(3)</strong> pertimbangkan menanam tanaman
+                  pangan sendiri meski skala kecil.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-trigger">
+              <span class="faq-trigger-text"
+                >Dari mana saya bisa mendapat informasi terpercaya saat
+                krisis?</span
+              ><span class="faq-icon-btn">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p>
+                  Prioritaskan: <strong>BNPB</strong> (Badan Nasional
+                  Penanggulangan Bencana), <strong>RRI</strong> (Radio Republik
+                  Indonesia), <strong>BMKG</strong>, dan website resmi
+                  pemerintah (.go.id). Hindari informasi dari WhatsApp atau
+                  media sosial tanpa verifikasi. Latih diri dan keluarga untuk
+                  selalu mengecek minimal 2 sumber resmi sebelum mempercayai dan
+                  menyebarkan informasi apapun.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="cta-final">
+      <div class="hero-blob hero-blob-1" style="opacity: 0.45"></div>
+      <div class="hero-blob hero-blob-2" style="opacity: 0.45"></div>
+      <div class="container">
+        <div class="cta-content fade-in">
+          <div class="cta-badge">🛡️ Kesiapsiagaan adalah hak setiap warga</div>
+          <h2 class="cta-title">
+            Lebih baik <span class="gradient-text">siap</span><br />daripada
+            panik.
+          </h2>
+          <p class="cta-sub">
+            Anda sudah membaca panduan ini. Sekarang saatnya mengambil tindakan
+            nyata. Mulai dari satu langkah kecil hari ini.
+          </p>
+          <div class="cta-btn-group">
+            <a href="#checklist" class="btn-primary" id="download-checklist">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                  d="M9 2v9M5 7l4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M2 13v2a1 1 0 001 1h12a1 1 0 001-1v-2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              Download Checklist
+            </a>
+            <button class="btn-ghost" onclick="shareToWhatsApp()">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <path
+                  d="M9 1.5a7.5 7.5 0 110 15A7.5 7.5 0 019 1.5z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M6.5 9l1.5 1.5 3-3"
+                  stroke="#4ade80"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Bagikan ke Keluarga
+            </button>
+          </div>
+          <div class="cta-trust">
+            <div class="cta-trust-item">
+              <div class="cta-trust-label">Berdasarkan</div>
+              <div class="cta-trust-val">BNPB & Standar FEMA</div>
+            </div>
+            <div class="cta-trust-item">
+              <div class="cta-trust-label">Diperbarui</div>
+              <div class="cta-trust-val">2025 — Terkini</div>
+            </div>
+            <div class="cta-trust-item">
+              <div class="cta-trust-label">Tujuan</div>
+              <div class="cta-trust-val">Edukasi, bukan provokasi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">
+              <div class="footer-logo-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M8 1.5L13.5 4.5V11.5L8 14.5L2.5 11.5V4.5L8 1.5Z"
+                    stroke="white"
+                    stroke-width="1.5"
+                    fill="none"
+                  />
+                  <circle cx="8" cy="8" r="2.2" fill="#F97316" />
+                </svg>
+              </div>
+              <span class="footer-logo-text">PanduanKrisis.id</span>
+            </div>
+            <p class="footer-desc">
+              Panduan kesiapsiagaan warga Indonesia yang rasional, terstruktur,
+              dan dapat ditindaklanjuti.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Tentang Website</h4>
+            <ul>
+              <li><a href="#masalah">Mengapa Penting</a></li>
+              <li><a href="#persiapan">Panduan Persiapan</a></li>
+              <li><a href="#checklist">Survival Checklist</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Sumber Informasi</h4>
+            <ul>
+              <li><span>BNPB — bnpb.go.id</span></li>
+              <li><span>BMKG — bmkg.go.id</span></li>
+              <li><span>Kemenkes RI</span></li>
+              <li><span>FEMA Emergency Preparedness</span></li>
+              <li><span>PMI — palangmerah.or.id</span></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Kontak</h4>
+            <ul>
+              <li><span>📧 info@panduankrisis.id</span></li>
+              <li><span>🔒 Tanpa pengumpulan data</span></li>
+              <li><span>🇮🇩 Dibuat untuk Indonesia</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-disclaimer">
+          <div class="footer-disclaimer-title">⚠️ Disclaimer</div>
+          <p>
+            Website ini dibuat semata-mata untuk tujuan edukasi kesiapsiagaan.
+            Konten tidak dimaksudkan untuk menimbulkan kepanikan, memprovokasi,
+            atau membuat prediksi tentang konflik militer. Informasi di sini
+            bersifat umum dan tidak menggantikan arahan resmi dari pemerintah
+            atau otoritas yang berwenang. Dalam keadaan darurat nyata, selalu
+            ikuti instruksi dari BNPB, Pemerintah Daerah, TNI/Polri, dan
+            otoritas resmi lainnya.
+          </p>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2025 PanduanKrisis.id — Edukasi Kesiapsiagaan Warga</span>
+          <span>Dibuat dengan 🇮🇩 untuk Indonesia</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* PROGRESS BAR */
+      window.addEventListener("scroll", function () {
+        var d = document.documentElement;
+        var pct = (window.scrollY / (d.scrollHeight - d.clientHeight)) * 100;
+        document.getElementById("progress-bar").style.width = pct + "%";
+      });
+
+      /* NAVBAR */
+      var navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", function () {
+        navbar.classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      /* MOBILE MENU */
+      var hamburger = document.getElementById("hamburger");
+      var mobileMenu = document.getElementById("mobile-menu");
+      hamburger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        mobileMenu.classList.toggle("open");
+      });
+      document
+        .querySelectorAll(".mobile-nav-link, .mobile-cta")
+        .forEach(function (l) {
+          l.addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+          });
+        });
+      document.addEventListener("click", function (e) {
+        if (!navbar.contains(e.target)) mobileMenu.classList.remove("open");
+      });
+
+      /* SMOOTH SCROLL */
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var href = this.getAttribute("href");
+          if (href === "#") return;
+          var target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            window.scrollTo({
+              top: target.getBoundingClientRect().top + window.scrollY - 72,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      /* FADE IN */
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+      );
+      document.querySelectorAll(".fade-in").forEach(function (el) {
+        io.observe(el);
+      });
+
+      /* FAQ */
+      document.querySelectorAll(".faq-trigger").forEach(function (t) {
+        t.addEventListener("click", function () {
+          var item = t.closest(".faq-item");
+          var isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item.open").forEach(function (i) {
+            i.classList.remove("open");
+          });
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      /* CHECKLIST */
+      var boxes = document.querySelectorAll(".check-box");
+      var total = boxes.length;
+      var countEl = document.getElementById("check-count");
+      var fillEl = document.getElementById("progress-fill");
+      var statusEl = document.getElementById("progress-status");
+
+      function updateChecklist() {
+        var n = document.querySelectorAll(".check-box:checked").length;
+        var pct = total > 0 ? (n / total) * 100 : 0;
+        countEl.textContent = n + " / " + total + " item";
+        fillEl.style.width = pct + "%";
+        if (n === 0) {
+          statusEl.textContent =
+            "Mulai centang item di bawah untuk melihat progress Anda";
+          statusEl.style.color = "#94a3b8";
+        } else if (pct < 30) {
+          statusEl.textContent =
+            "🔴 Baru mulai — mari tingkatkan persiapan Anda";
+          statusEl.style.color = "#ef4444";
+        } else if (pct < 60) {
+          statusEl.textContent = "🟡 Lumayan! Anda sudah di jalur yang benar";
+          statusEl.style.color = "#f59e0b";
+        } else if (pct < 90) {
+          statusEl.textContent =
+            "🟢 Bagus sekali! Hampir siap menghadapi krisis";
+          statusEl.style.color = "#22c55e";
+        } else {
+          statusEl.textContent =
+            "✅ Luar biasa! Anda sangat siap. Ajak keluarga dan teman!";
+          statusEl.style.color = "#1E3A8A";
+        }
+      }
+
+      boxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          cb.closest(".check-item").classList.toggle("checked", cb.checked);
+          updateChecklist();
+        });
+      });
+      updateChecklist();
+
+      /* SHARE */
+      function shareToWhatsApp() {
+        var text = encodeURIComponent(
+          "🛡️ Panduan Kesiapsiagaan Warga Indonesia\n\nPanduan praktis untuk bersiap menghadapi krisis global tanpa panik.\nLebih baik siap daripada panik! 💪\n\n" +
+            window.location.href,
+        );
+        window.open("https://wa.me/?text=" + text, "_blank");
+      }
+
+      /* DOWNLOAD CHECKLIST */
+      document
+        .getElementById("download-checklist")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          var txt = [
+            "╔════════════════════════════════════════╗",
+            "║     SURVIVAL CHECKLIST PANDUANKRISIS   ║",
+            "╚════════════════════════════════════════╝",
+            "",
+            "🍱 PANGAN & AIR",
+            "[ ] Air minum min. 4L/orang/hari untuk 7 hari",
+            "[ ] Makanan kaleng / tahan lama untuk 7 hari",
+            "[ ] Filter air atau tablet pemurni air",
+            "[ ] Kompor portable + tabung gas cadangan",
+            "",
+            "⚡ ENERGI & KOMUNIKASI",
+            "[ ] Power bank kapasitas besar (20.000 mAh+)",
+            "[ ] Radio darurat + baterai cadangan",
+            "[ ] Senter + baterai cadangan / senter engkol",
+            "[ ] Lilin darurat + korek api / lighter cadangan",
+            "",
+            "🩺 KESEHATAN & KESELAMATAN",
+            "[ ] Kotak P3K lengkap (plester, antiseptik, perban)",
+            "[ ] Obat-obatan rutin / resep untuk 30 hari",
+            "[ ] Masker N95 / masker medis cadangan",
+            "[ ] Hand sanitizer & sabun antiseptik",
+            "",
+            "📋 DOKUMEN & KEUANGAN",
+            "[ ] KTP, KK, Paspor, Akte kelahiran (fisik + scan)",
+            "[ ] Uang tunai cukup (minimal 2 minggu kebutuhan)",
+            "[ ] Dana darurat 3+ bulan pengeluaran tersimpan",
+            "[ ] Backup digital dokumen di cloud + USB terenkripsi",
+            "",
+            "👨‍👩‍👧‍👦 RENCANA KELUARGA",
+            "[ ] Titik kumpul darurat disepakati semua anggota",
+            "[ ] Nomor telepon penting dihafal / dicetak",
+            "[ ] Peta offline terunduh di HP seluruh anggota",
+            "[ ] Kontak RT/RW dan tetangga terdekat tersimpan",
+            "",
+            "════════════════════════════════════════════",
+            "PanduanKrisis.id | Edukasi Kesiapsiagaan",
+            '"Lebih baik siap daripada panik." 🇮🇩',
+          ].join("\n");
+          var blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "survival-checklist-panduankrisis.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+    </script>
+  </body>
+</html>
